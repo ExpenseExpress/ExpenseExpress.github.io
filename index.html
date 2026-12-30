@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover"
+      />
+      <meta name="theme-color" content="#0f766e" />
+      <title>Expenses</title>
+      <link rel="manifest" href="manifest.webmanifest" />
+      <link rel="icon" href="icons/icon-192.png" />
+      <link rel="apple-touch-icon" href="icons/icon-192.png" />
+      <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+      <header>
+        <h1>Expenses</h1>
+        <nav class="tabs">
+          <button class="tab active" data-tab="transactions">
+            Transactions
+          </button>
+          <button class="tab" data-tab="charts">Charts</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="transactions" class="view active">
+          <form id="entry" class="card">
+            <div class="amount-row">
+              <span class="currency">₹</span>
+              <input
+                id="amount"
+                type="number"
+                inputmode="decimal"
+                step="0.01"
+                min="0"
+                placeholder="0.00"
+                autocomplete="off"
+              />
+            </div>
+            <div id="pills" class="pills"></div>
+            <button type="submit" id="submit" class="submit" disabled>
+              Submit
+            </button>
+          </form>
+
+          <div class="card">
+            <p id="summary" class="summary"></p>
+            <div id="list"></div>
+          </div>
+        </section>
+
+        <section id="charts" class="view">
+          <div class="card">
+            <h2>Total by month</h2>
+            <canvas id="monthChart"></canvas>
+          </div>
+          <div class="card">
+            <div class="row">
+              <h2>Category split</h2>
+              <select id="monthSelect"></select>
+            </div>
+            <canvas id="categoryPie"></canvas>
+          </div>
+          <div class="card">
+            <h2>Category over time</h2>
+            <canvas id="categoryStack"></canvas>
+          </div>
+        </section>
+      </main>
+
+      <footer class="data-bar">
+        <button id="exportBtn">Export JSON</button>
+        <button id="importBtn">Import JSON</button>
+        <input type="file" id="importFile" accept="application/json" hidden />
+      </footer>
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+      <script src="app.js"></script>
+    </body>
+  </html>
+</html>
