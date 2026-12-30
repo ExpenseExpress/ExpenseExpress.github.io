@@ -127,3 +127,68 @@ select {
   color: var(--text);
   font-weight: 600;
 }
+.pill {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.pill.add {
+  border-style: dashed;
+  color: var(--accent);
+  font-weight: 600;
+}
+.date-btn {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: left;
+  text-decoration: underline dotted;
+}
+.hidden-date {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+}
+.sheet {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 20;
+}
+.sheet-box {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card);
+  border-radius: 18px 18px 0 0;
+  padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+.sheet-title {
+  margin: 0 0 12px;
+  text-align: center;
+  font-weight: 600;
+}
+.sheet-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+}
+.sheet-btn.danger { color: #dc2626; }
+.sheet-btn.cancel { color: var(--muted); }
